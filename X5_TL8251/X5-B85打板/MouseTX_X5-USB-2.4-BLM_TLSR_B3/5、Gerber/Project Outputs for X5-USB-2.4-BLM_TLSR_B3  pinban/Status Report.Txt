@@ -1,0 +1,11 @@
+Output: Test Point Report
+Type  : Test Points
+From  : Project [X5-USB-2.4-BLM_TLSR_B3.PrjPCB]
+   Generated File[Fabrication Testpoint Report for X5-USB-2.4-BLM_TLSR_B3  pinban.csv]
+   Generated File[Fabrication Testpoint Report for X5-USB-2.4-BLM_TLSR_B3  pinban.ipc]
+
+
+Files Generated   : 2
+Documents Printed : 0
+
+Finished Output Generation At 11:47:05 On 2026/1/17

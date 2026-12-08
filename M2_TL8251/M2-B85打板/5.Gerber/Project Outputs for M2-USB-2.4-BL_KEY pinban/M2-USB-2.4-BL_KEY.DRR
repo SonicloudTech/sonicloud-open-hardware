@@ -1,0 +1,25 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: M2-USB-2.4-BL_KEY.PcbDoc   2025/10/14  18:44:51
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : M2-USB-2.4-BL_KEY-RoundHoles.TXT
+ASCII SlotHoles File : M2-USB-2.4-BL_KEY-SlotHoles.TXT
+EIA File   : M2-USB-2.4-BL_KEY.DRL
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      12mil (0.3mm)                                             Round             1100      PTH        0.00inch (0.00mm)
+T2      22mil (0.55mm)                                            Round             144       PTH        0.00inch (0.00mm)
+T3      28mil (0.711mm)                                           Round             80        PTH        0.00inch (0.00mm)
+T4      30mil (0.752mm)                                           Slot              10        PTH        0.00inch (0.00mm)
+T5      30mil (0.762mm)                                           Round             40        PTH        0.00inch (0.00mm)
+T6      30mil (0.762mm)                                           Slot              20        PTH        0.00inch (0.00mm)
+T7      43mil (1.1mm)                                             Round             30        PTH        0.00inch (0.00mm)
+T8      43mil (1.1mm)                                             Slot              40        PTH        0.00inch (0.00mm)
+T9      59mil (1.5mm)                                             Slot              20        PTH        0.00inch (0.00mm)
+T10     79mil (2mm)                                               Round             4         PTH        0.00inch (0.00mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              1488
+
+Total Processing Time (hh:mm:ss) : 00:00:00

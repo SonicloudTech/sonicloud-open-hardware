@@ -1,0 +1,6 @@
+DRC Rules Export File for PCB: E:\项目\09十月\K001_3K_3M_ARGB V1.0三键键盘\K001_3K_3M_ARGB V1.0三键键盘\K001_3K_3M_ARGB V1.0三键键盘.PcbDoc
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion_1|Scope=Board|Minimum=4.00
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=4.00
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=5.91
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=7.87
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0

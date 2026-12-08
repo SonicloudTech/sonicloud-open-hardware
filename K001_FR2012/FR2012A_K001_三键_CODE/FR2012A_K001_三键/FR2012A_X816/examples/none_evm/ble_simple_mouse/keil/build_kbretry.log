@@ -1,0 +1,43 @@
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'ble_simple_peripheral'
+compiling simple_gatt_service.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\profile\ble_simple_profile\simple_gatt_service.c: 1 warning, 0 errors
+compiling hid_service.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\profile\ble_hid\hid_service.c: 1 warning, 0 errors
+compiling proj_main.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\proj_main.c: 3 warnings, 0 errors
+compiling user_app.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_app.c(247): warning:  #223-D: function "fast_mode_start_timer" declared implicitly
+  			fast_mode_start_timer();
+..\code\user_app.c(323): warning:  #1-D: last line of file ends without a newline
+  }
+..\code\user_app.c(11): warning:  #177-D: variable "cur_num"  was declared but never referenced
+  static uint8_t cur_num=0;
+..\code\user_app.c(195): warning:  #177-D: function "app_keboard_led"  was declared but never referenced
+  static void app_keboard_led(uint8_t data)
+..\code\user_app.c: 7 warnings, 0 errors
+linking...
+..\..\..\..\components\toolchain\armcc\fr800x.sct(21): warning: L6314W: No section matches pattern *(gui_menu).
+..\..\..\..\components\toolchain\armcc\fr800x.sct(37): warning: L6314W: No section matches pattern *(STACK).
+Program Size: Code=126036 RO-data=9300 RW-data=5628 ZI-data=9628  
+Finished: 0 information, 2 warning and 0 error messages.
+After Build - User command #1: fromelf.exe  --text  -c -o Output/fr800x_mouse.txt  "D:\code\FR2012A_X816\FR2012A_X816\examples\none_evm\ble_simple_mouse\keil\Objects\fr800x_mouse.axf"
+After Build - User command #2: fromelf.exe  --bin -o Output/fr800x_mouse.bin  "D:\code\FR2012A_X816\FR2012A_X816\examples\none_evm\ble_simple_mouse\keil\Objects\fr800x_mouse.axf"
+".\Objects\fr800x_mouse.axf" - 0 Error(s), 14 Warning(s).
+Build Time Elapsed:  00:00:01

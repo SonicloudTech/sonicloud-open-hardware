@@ -1,0 +1,14 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [K001_3K_3M_ARGB V1.0Èı¼ü¼üÅÌ.PrjPcb]
+   Generated File[K001_3K_3M_ARGB V1.0Èı¼ü¼üÅÌ-RoundHoles.TXT]
+   Generated File[K001_3K_3M_ARGB V1.0Èı¼ü¼üÅÌ-SlotHoles.TXT]
+   Generated File[K001_3K_3M_ARGB V1.0Èı¼ü¼üÅÌ.DRL]
+   Generated File[K001_3K_3M_ARGB V1.0Èı¼ü¼üÅÌ.LDP]
+   Generated File[K001_3K_3M_ARGB V1.0Èı¼ü¼üÅÌ.DRR]
+
+
+Files Generated   : 5
+Documents Printed : 0
+
+Finished Output Generation At 16:33:30 On 2026/10/22

@@ -1,0 +1,19 @@
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'ble_simple_peripheral'
+compiling proj_main.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\proj_main.c: 3 warnings, 0 errors
+linking...
+..\..\..\..\components\toolchain\armcc\fr800x.sct(21): warning: L6314W: No section matches pattern *(gui_menu).
+..\..\..\..\components\toolchain\armcc\fr800x.sct(37): warning: L6314W: No section matches pattern *(STACK).
+Program Size: Code=125832 RO-data=9300 RW-data=5608 ZI-data=9628  
+Finished: 0 information, 2 warning and 0 error messages.
+After Build - User command #1: fromelf.exe  --text  -c -o Output/fr800x_mouse.txt  "D:\code\FR2012A_X816\FR2012A_X816\examples\none_evm\ble_simple_mouse\keil\Objects\fr800x_mouse.axf"
+After Build - User command #2: fromelf.exe  --bin -o Output/fr800x_mouse.bin  "D:\code\FR2012A_X816\FR2012A_X816\examples\none_evm\ble_simple_mouse\keil\Objects\fr800x_mouse.axf"
+".\Objects\fr800x_mouse.axf" - 0 Error(s), 5 Warning(s).
+Build Time Elapsed:  00:00:01
