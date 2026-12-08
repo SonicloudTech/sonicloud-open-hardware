@@ -1,0 +1,29 @@
+----------------------------------------------------------------------------------------------------------------------------------
+NCDrill File Report For: X5-USB-2.4-BLM_TLSR_B3.PcbDoc   2025/12/4  9:53:48
+----------------------------------------------------------------------------------------------------------------------------------
+
+Layer Pair : Top Layer to Bottom Layer
+ASCII RoundHoles File : X5-USB-2.4-BLM_TLSR_B3-RoundHoles.TXT
+ASCII SlotHoles File : X5-USB-2.4-BLM_TLSR_B3-SlotHoles.TXT
+EIA File   : X5-USB-2.4-BLM_TLSR_B3.DRL
+
+Tool       Hole Size               Hole Tolerance               Hole Type       Hole Count   Plated         Tool Travel
+----------------------------------------------------------------------------------------------------------------------------------
+T1      12mil (0.3mm)                                             Round             406       PTH        0.00inch (0.00mm)
+T2      14mil (0.35mm)                                            Round             1         PTH        0.00inch (0.00mm)
+T3      16mil (0.4mm)                                             Round             9         PTH        0.00inch (0.00mm)
+T4      20mil (0.5mm)                                             Round             14        PTH        0.00inch (0.00mm)
+T5      22mil (0.55mm)                                            Round             3         PTH        0.00inch (0.00mm)
+T6      24mil (0.6mm)                                             Round             2         PTH        0.00inch (0.00mm)
+T7      24mil (0.6mm)                                             Slot              4         PTH        0.00inch (0.00mm)
+T8      28mil (0.711mm)                                           Round             2         PTH        0.00inch (0.00mm)
+T9      30mil (0.752mm)                                           Slot              1         PTH        0.00inch (0.00mm)
+T10     30mil (0.762mm)                                           Round             8         PTH        0.00inch (0.00mm)
+T11     30mil (0.762mm)                                           Slot              2         PTH        0.00inch (0.00mm)
+T12     32mil (0.8mm)                                             Round             3         PTH        0.00inch (0.00mm)
+T13     39mil (1mm)                                               Round             21        PTH        0.00inch (0.00mm)
+T14     59mil (1.5mm)                                             Slot              2         PTH        0.00inch (0.00mm)
+----------------------------------------------------------------------------------------------------------------------------------
+Totals                                                                              478
+
+Total Processing Time (hh:mm:ss) : 00:00:00

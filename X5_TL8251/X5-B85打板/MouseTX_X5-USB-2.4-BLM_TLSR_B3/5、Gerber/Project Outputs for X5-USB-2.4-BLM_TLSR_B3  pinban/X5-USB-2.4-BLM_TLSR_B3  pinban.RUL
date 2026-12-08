@@ -1,0 +1,6 @@
+DRC Rules Export File for PCB: E:\11¡¢´ó»õ\X5\MouseTX_MH_X5-USB-2.4-BLM_TLSR_B3\1¡¢X5-USB-2.4-BLM_TLSR_B3\X5-USB-2.4-BLM_TLSR_B3  pinban.PcbDoc
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion_1|Scope=Board|Minimum=4.00
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=4.00
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=3.94
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=5.91
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0

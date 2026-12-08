@@ -1,0 +1,6 @@
+DRC Rules Export File for PCB: E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion_1|Scope=Board|Minimum=4.00
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=4.00
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=5.91
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=7.87
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0

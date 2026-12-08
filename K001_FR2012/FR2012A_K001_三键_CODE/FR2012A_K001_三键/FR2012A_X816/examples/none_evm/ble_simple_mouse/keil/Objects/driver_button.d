@@ -1,0 +1,10 @@
+.\objects\driver_button.o: ..\..\..\..\components\driver\driver_button.c
+.\objects\driver_button.o: ..\code\app_config.h
+.\objects\driver_button.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\driver_button.o: ..\..\..\..\components\driver\include\driver_button.h
+.\objects\driver_button.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\driver_button.o: ..\code\user_button.h
+.\objects\driver_button.o: ..\..\..\..\components\modules\os\include\os_mem.h
+.\objects\driver_button.o: ..\..\..\..\components\modules\common\include\co_printf.h
+.\objects\driver_button.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\driver_button.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdarg.h

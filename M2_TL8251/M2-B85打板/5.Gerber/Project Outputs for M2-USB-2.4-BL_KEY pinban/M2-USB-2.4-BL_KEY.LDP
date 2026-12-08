@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: Z:\生产资料\拼板文件\MouseTX_Sheng Yun_M2-USB-2.4-BL_TLSRXXX_B1\1.Project\C.M2-USB-2.4-BL_KEY\M2-USB-2.4-BL_KEY.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=m2-usb-2.4-bl_key-roundholes.txt|DrillLayers=gtl,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=m2-usb-2.4-bl_key-slotholes.txt|DrillLayers=gtl,gbl

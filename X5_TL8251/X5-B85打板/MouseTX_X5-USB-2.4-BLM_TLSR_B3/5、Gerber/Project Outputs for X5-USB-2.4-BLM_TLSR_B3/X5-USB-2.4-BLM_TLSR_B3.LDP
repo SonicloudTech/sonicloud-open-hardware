@@ -1,0 +1,3 @@
+Layer Pairs Export File for PCB: E:\5.工作文件\3.泰凌威  8251\MouseTX_Sheng Yun_X5-USB-2.4-BLM_TLSR_B2 带NTC 带孔\1、Project\X5-USB-2.4-BLM_TLSR_B3.PcbDoc
+LayersSetName=Top_Bot_Thru_Holes|DrillFile=x5-usb-2.4-blm_tlsr_b3-roundholes.txt|DrillLayers=gtl,gbl
+LayersSetName=Top_Bot_Slot_Holes|DrillFile=x5-usb-2.4-blm_tlsr_b3-slotholes.txt|DrillLayers=gtl,gbl

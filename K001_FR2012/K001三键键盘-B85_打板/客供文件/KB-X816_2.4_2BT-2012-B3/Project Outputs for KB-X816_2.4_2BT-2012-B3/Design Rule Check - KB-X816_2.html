@@ -1,0 +1,677 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 8em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://D:\Users\Public\Documents\Altium\AD20\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">2026/10/13</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">9:23:06</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:03</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc" class="file"><acronym title="E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc">E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">111</td></tr>
+</table>
+</td>
+</table><a name="ID1IRRYRMCJBAILQDUOKHL30UIEAO3XZ2RC5NCDP552ABLIESYWWB"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTAAK2IYFIAQ1L4NP14GBPHFQ2PJQ2RS4ZHZPZVPDSRQPQDUC1OQI">Clearance Constraint (Gap=0.2mm) (All),(All)</a></td>
+<td class="column2">41</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDNMFJKEIXPOFXVQPDA4DXLUYMLQBE1XKRRR2VIOZPDWOOZE5Y42B">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMB2BJX2XBS0KHCCETQXGDOVBYIS5VKOM3HDCMCDGR21QCECHMEIL">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">1</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDWTFG3Z5SDFLHCKUG3A1DWX0UFKK24WLONDEHRAH11WBCRA4IWRU">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDWPU2NNFGKMUYLJWCIGDNTIRCOB2FDAHVPJBWRCETW3I14BIQH24E">Width Constraint (Min=0.15mm) (Max=0.5mm) (Preferred=0.2mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID4CEJPSTUVJEEP2XZTSWNG5NIIWVN0LSP44UDSLNNBDIROKZZLNF">Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDMSKSWIPCPXR3E03HDSHABAR2ZG5XVW0D0MFKPZHDYXZNWZQ1VBK">Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDAGSIYAOKDWBXCIJ2KBECI2TSCEFAQ4NIDMKYKREMI55HKK2O5AMH">Hole To Hole Clearance (Gap=0.254mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5W1P51DOQEJ1PYMW5G4KOECN3KHXZD22RLVJGHL2QTXKOGEGVQKL">Minimum Solder Mask Sliver (Gap=0.254mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXGUM0IUES4AVJIIAMPXL2MATIL31TEOFJKWYO0Y15NTCPJXYME">Silk To Solder Mask (Clearance=0.254mm) (Disabled)(IsPad),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUTRIIDEFROWHCOEDNA0ULNWBVFQIY24NXJBKIKGWGTVAT1IR113C">Silk to Silk (Clearance=0.254mm) (Disabled)(All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDKPUMD0FA3XVNJUPAYRO5UAU35LAULWNB0BRZX2CTKTTACUDH3J2D">Net Antennae (Tolerance=0mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDFJN3V4LFX1KIBVWVPENRIKNCZFYOMRVQBIN4GHLSAQARDJQSJMXK">Board Clearance Constraint (Gap=0mm) (All)</a></td>
+<td class="column2">65</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDSGINHYLJJ2WLF05CCDFMLBSJ0MC35RGJ53UTEBMMEA2E5NDAXQ2J">Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">111</td>
+</tr>
+</table><br><a name="IDTAAK2IYFIAQ1L4NP14GBPHFQ2PJQ2RS4ZHZPZVPDSRQPQDUC1OQI"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Clearance Constraint (Gap=0.2mm) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20439.385mil|Location2.X=20445.635mil|Location1.Y=6285.949mil|Location2.Y=6292.198mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20439.385mil|Location2.X=20445.635mil|Location1.Y=6285.949mil|Location2.Y=6292.198mil|Absolute=True">Clearance Constraint: (Collision &lt; 0.2mm) Between Area Fill (90.907mm,2.459mm) (96.307mm,3.358mm) on Bottom Layer And Pad RF1-2(93.607mm,5.359mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20441.252mil|Location2.X=20447.501mil|Location1.Y=6295.771mil|Location2.Y=6302.02mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20441.252mil|Location2.X=20447.501mil|Location1.Y=6295.771mil|Location2.Y=6302.02mil|Absolute=True">Clearance Constraint: (Collision &lt; 0.2mm) Between Area Fill (90.907mm,2.459mm) (96.307mm,3.358mm) on Bottom Layer And Region (0 hole(s)) Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20439.402mil|Location2.X=20445.651mil|Location1.Y=6285.97mil|Location2.Y=6292.219mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20439.402mil|Location2.X=20445.651mil|Location1.Y=6285.97mil|Location2.Y=6292.219mil|Absolute=True">Clearance Constraint: (Collision &lt; 0.2mm) Between Area Fill (90.907mm,2.459mm) (96.307mm,3.358mm) on Bottom Layer And Track (93.607mm,5.359mm)(93.607mm,6.033mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18609.513mil|Location2.X=18618.637mil|Location1.Y=6600.067mil|Location2.Y=6609.191mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18609.513mil|Location2.X=18618.637mil|Location1.Y=6600.067mil|Location2.Y=6609.191mil|Absolute=True">Clearance Constraint: (0.002mm &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K3-2(45.887mm,11.973mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20431.268mil|Location2.X=20440.392mil|Location1.Y=6861.678mil|Location2.Y=6870.802mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20431.268mil|Location2.X=20440.392mil|Location1.Y=6861.678mil|Location2.Y=6870.802mil|Absolute=True">Clearance Constraint: (0.187mm &lt; 0.2mm) Between Pad MIC1-5(93.678mm,20.735mm) on Top Layer And Track (92.872mm,20.31mm)(93.688mm,19.495mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20431.325mil|Location2.X=20440.449mil|Location1.Y=6918.006mil|Location2.Y=6927.13mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20431.325mil|Location2.X=20440.449mil|Location1.Y=6918.006mil|Location2.Y=6927.13mil|Absolute=True">Clearance Constraint: (0.183mm &lt; 0.2mm) Between Pad MIC1-5(93.678mm,20.735mm) on Top Layer And Track (92.878mm,21.16mm)(94.451mm,22.733mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20420.667mil|Location2.X=20429.791mil|Location1.Y=6928.663mil|Location2.Y=6937.788mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20420.667mil|Location2.X=20429.791mil|Location1.Y=6928.663mil|Location2.Y=6937.788mil|Absolute=True">Clearance Constraint: (0.183mm &lt; 0.2mm) Between Pad MIC1-6(91.953mm,21.96mm) on Top Layer And Track (92.878mm,21.16mm)(94.451mm,22.733mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20314.557mil|Location2.X=20323.681mil|Location1.Y=6861.544mil|Location2.Y=6870.668mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20314.557mil|Location2.X=20323.681mil|Location1.Y=6861.544mil|Location2.Y=6870.668mil|Absolute=True">Clearance Constraint: (0.196mm &lt; 0.2mm) Between Pad MIC1-7(90.228mm,20.735mm) on Top Layer And Track (90.435mm,19.697mm)(91.048mm,20.31mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20325.215mil|Location2.X=20334.339mil|Location1.Y=6850.886mil|Location2.Y=6860.011mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20325.215mil|Location2.X=20334.339mil|Location1.Y=6850.886mil|Location2.Y=6860.011mil|Absolute=True">Clearance Constraint: (0.169mm &lt; 0.2mm) Between Pad MIC1-8(91.953mm,19.51mm) on Top Layer And Track (90.435mm,19.697mm)(91.048mm,20.31mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20420.61mil|Location2.X=20429.734mil|Location1.Y=6851.02mil|Location2.Y=6860.144mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20420.61mil|Location2.X=20429.734mil|Location1.Y=6851.02mil|Location2.Y=6860.144mil|Absolute=True">Clearance Constraint: (0.179mm &lt; 0.2mm) Between Pad MIC1-8(91.953mm,19.51mm) on Top Layer And Track (92.872mm,20.31mm)(93.688mm,19.495mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20670.978mil|Location2.X=20680.102mil|Location1.Y=6592.67mil|Location2.Y=6601.794mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20670.978mil|Location2.X=20680.102mil|Location1.Y=6592.67mil|Location2.Y=6601.794mil|Absolute=True">Clearance Constraint: (0.2mm &lt; 0.2mm) Between Pad U3-31(99.248mm,13.386mm) on Bottom Layer And Region (0 hole(s)) Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19131.021mil|Location2.X=19140.145mil|Location1.Y=6980.574mil|Location2.Y=6989.698mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19131.021mil|Location2.X=19140.145mil|Location1.Y=6980.574mil|Location2.Y=6989.698mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (60.045mm,23.136mm)(61.006mm,22.175mm) on Bottom Layer And Track (60.545mm,23.173mm)(60.545mm,23.358mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19159.734mil|Location2.X=19168.858mil|Location1.Y=6951.861mil|Location2.Y=6960.985mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19159.734mil|Location2.X=19168.858mil|Location1.Y=6951.861mil|Location2.Y=6960.985mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (60.045mm,23.136mm)(61.006mm,22.175mm) on Bottom Layer And Track (60.545mm,23.173mm)(61.874mm,21.844mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19160.987mil|Location2.X=19170.111mil|Location1.Y=6951.444mil|Location2.Y=6960.568mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19160.987mil|Location2.X=19170.111mil|Location1.Y=6951.444mil|Location2.Y=6960.568mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (60.545mm,23.173mm)(61.874mm,21.844mm) on Bottom Layer And Track (61.006mm,22.175mm)(61.048mm,22.175mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19160.987mil|Location2.X=19170.111mil|Location1.Y=6951.444mil|Location2.Y=6960.568mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19160.987mil|Location2.X=19170.111mil|Location1.Y=6951.444mil|Location2.Y=6960.568mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (60.545mm,23.173mm)(61.874mm,21.844mm) on Bottom Layer And Track (61.048mm,22.175mm)(61.176mm,22.047mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19166.026mil|Location2.X=19175.15mil|Location1.Y=6946.404mil|Location2.Y=6955.529mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19166.026mil|Location2.X=19175.15mil|Location1.Y=6946.404mil|Location2.Y=6955.529mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (60.545mm,23.173mm)(61.874mm,21.844mm) on Bottom Layer And Track (61.176mm,22.047mm)(61.71mm,21.514mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19185.398mil|Location2.X=19195.135mil|Location1.Y=6927.032mil|Location2.Y=6936.156mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19185.398mil|Location2.X=19195.135mil|Location1.Y=6927.032mil|Location2.Y=6936.156mil|Absolute=True">Clearance Constraint: (0.169mm &lt; 0.2mm) Between Track (60.545mm,23.173mm)(61.874mm,21.844mm) on Bottom Layer And Track (61.71mm,21.514mm)(61.729mm,21.494mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19188.643mil|Location2.X=19197.767mil|Location1.Y=6926.642mil|Location2.Y=6935.766mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19188.643mil|Location2.X=19197.767mil|Location1.Y=6926.642mil|Location2.Y=6935.766mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (60.545mm,23.173mm)(61.874mm,21.844mm) on Bottom Layer And Track (61.729mm,21.494mm)(64.716mm,21.494mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19183.771mil|Location2.X=19192.895mil|Location1.Y=6928.66mil|Location2.Y=6937.784mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19183.771mil|Location2.X=19192.895mil|Location1.Y=6928.66mil|Location2.Y=6937.784mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (61.176mm,22.047mm)(61.71mm,21.514mm) on Bottom Layer And Track (61.874mm,21.844mm)(64.903mm,21.844mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19185.398mil|Location2.X=19195.135mil|Location1.Y=6927.032mil|Location2.Y=6936.156mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19185.398mil|Location2.X=19195.135mil|Location1.Y=6927.032mil|Location2.Y=6936.156mil|Absolute=True">Clearance Constraint: (0.169mm &lt; 0.2mm) Between Track (61.71mm,21.514mm)(61.729mm,21.494mm) on Bottom Layer And Track (61.874mm,21.844mm)(64.903mm,21.844mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19188.643mil|Location2.X=19197.767mil|Location1.Y=6926.642mil|Location2.Y=6935.766mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19188.643mil|Location2.X=19197.767mil|Location1.Y=6926.642mil|Location2.Y=6935.766mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (61.729mm,21.494mm)(64.716mm,21.494mm) on Bottom Layer And Track (61.874mm,21.844mm)(64.903mm,21.844mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19305.807mil|Location2.X=19314.931mil|Location1.Y=6925.042mil|Location2.Y=6934.166mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19305.807mil|Location2.X=19314.931mil|Location1.Y=6925.042mil|Location2.Y=6934.166mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (61.729mm,21.494mm)(64.716mm,21.494mm) on Bottom Layer And Track (64.903mm,21.844mm)(68.094mm,18.653mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19300.518mil|Location2.X=19309.642mil|Location1.Y=6926.642mil|Location2.Y=6935.766mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19300.518mil|Location2.X=19309.642mil|Location1.Y=6926.642mil|Location2.Y=6935.766mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (61.874mm,21.844mm)(64.903mm,21.844mm) on Bottom Layer And Track (64.716mm,21.494mm)(68.716mm,17.494mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19428.235mil|Location2.X=19437.359mil|Location1.Y=6802.613mil|Location2.Y=6811.737mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19428.235mil|Location2.X=19437.359mil|Location1.Y=6802.613mil|Location2.Y=6811.737mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (64.716mm,21.494mm)(68.716mm,17.494mm) on Bottom Layer And Track (64.903mm,21.844mm)(68.094mm,18.653mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19428.235mil|Location2.X=19437.359mil|Location1.Y=6802.613mil|Location2.Y=6811.737mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19428.235mil|Location2.X=19437.359mil|Location1.Y=6802.613mil|Location2.Y=6811.737mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (64.716mm,21.494mm)(68.716mm,17.494mm) on Bottom Layer And Track (68.094mm,18.653mm)(69.007mm,18.653mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19607.486mil|Location2.X=19616.61mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19607.486mil|Location2.X=19616.61mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (72.106mm,17.485mm)(72.513mm,17.891mm) on Bottom Layer And Track (72.106mm,18.678mm)(72.513mm,18.271mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19607.486mil|Location2.X=19616.61mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19607.486mil|Location2.X=19616.61mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (72.106mm,17.485mm)(72.513mm,17.891mm) on Bottom Layer And Track (72.513mm,18.271mm)(76.144mm,18.271mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19607.486mil|Location2.X=19616.61mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19607.486mil|Location2.X=19616.61mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (72.106mm,18.678mm)(72.513mm,18.271mm) on Bottom Layer And Track (72.513mm,17.891mm)(75.987mm,17.891mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19607.486mil|Location2.X=19616.61mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19607.486mil|Location2.X=19616.61mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (72.513mm,17.891mm)(75.987mm,17.891mm) on Bottom Layer And Track (72.513mm,18.271mm)(76.144mm,18.271mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19749.541mil|Location2.X=19758.665mil|Location1.Y=6783.212mil|Location2.Y=6792.336mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19749.541mil|Location2.X=19758.665mil|Location1.Y=6783.212mil|Location2.Y=6792.336mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (72.513mm,17.891mm)(75.987mm,17.891mm) on Bottom Layer And Track (76.144mm,18.271mm)(76.757mm,17.659mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19744.252mil|Location2.X=19753.376mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19744.252mil|Location2.X=19753.376mil|Location1.Y=6785.403mil|Location2.Y=6794.527mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (72.513mm,18.271mm)(76.144mm,18.271mm) on Bottom Layer And Track (75.987mm,17.891mm)(76.587mm,17.291mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19749.541mil|Location2.X=19758.665mil|Location1.Y=6783.212mil|Location2.Y=6792.336mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19749.541mil|Location2.X=19758.665mil|Location1.Y=6783.212mil|Location2.Y=6792.336mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (75.987mm,17.891mm)(76.587mm,17.291mm) on Bottom Layer And Track (76.144mm,18.271mm)(76.757mm,17.659mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19769.268mil|Location2.X=19778.392mil|Location1.Y=6763.485mil|Location2.Y=6772.609mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19769.268mil|Location2.X=19778.392mil|Location1.Y=6763.485mil|Location2.Y=6772.609mil|Absolute=True">Clearance Constraint: (0.18mm &lt; 0.2mm) Between Track (75.987mm,17.891mm)(76.587mm,17.291mm) on Bottom Layer And Track (76.757mm,17.659mm)(79.712mm,17.659mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19774.557mil|Location2.X=19783.681mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19774.557mil|Location2.X=19783.681mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True">Clearance Constraint: (0.168mm &lt; 0.2mm) Between Track (76.144mm,18.271mm)(76.757mm,17.659mm) on Bottom Layer And Track (76.587mm,17.291mm)(87.421mm,17.291mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19774.557mil|Location2.X=19783.681mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19774.557mil|Location2.X=19783.681mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True">Clearance Constraint: (0.168mm &lt; 0.2mm) Between Track (76.587mm,17.291mm)(87.421mm,17.291mm) on Bottom Layer And Track (76.757mm,17.659mm)(79.712mm,17.659mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19890.899mil|Location2.X=19900.023mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19890.899mil|Location2.X=19900.023mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True">Clearance Constraint: (0.168mm &lt; 0.2mm) Between Track (76.587mm,17.291mm)(87.421mm,17.291mm) on Bottom Layer And Track (79.712mm,17.659mm)(83.162mm,17.659mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20026.748mil|Location2.X=20035.872mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20026.748mil|Location2.X=20035.872mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True">Clearance Constraint: (0.168mm &lt; 0.2mm) Between Track (76.587mm,17.291mm)(87.421mm,17.291mm) on Bottom Layer And Track (83.162mm,17.659mm)(87.548mm,17.659mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20199.304mil|Location2.X=20208.428mil|Location1.Y=6759.152mil|Location2.Y=6768.276mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20199.304mil|Location2.X=20208.428mil|Location1.Y=6759.152mil|Location2.Y=6768.276mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (76.587mm,17.291mm)(87.421mm,17.291mm) on Bottom Layer And Track (87.548mm,17.659mm)(91.021mm,14.186mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20194.432mil|Location2.X=20203.556mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20194.432mil|Location2.X=20203.556mil|Location1.Y=6761.528mil|Location2.Y=6770.652mil|Absolute=True">Clearance Constraint: (0.168mm &lt; 0.2mm) Between Track (83.162mm,17.659mm)(87.548mm,17.659mm) on Bottom Layer And Track (87.421mm,17.291mm)(90.926mm,13.786mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20199.304mil|Location2.X=20208.428mil|Location1.Y=6759.153mil|Location2.Y=6768.276mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20199.304mil|Location2.X=20208.428mil|Location1.Y=6759.153mil|Location2.Y=6768.276mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (87.421mm,17.291mm)(90.926mm,13.786mm) on Bottom Layer And Track (87.548mm,17.659mm)(91.021mm,14.186mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20331.292mil|Location2.X=20340.416mil|Location1.Y=6627.165mil|Location2.Y=6636.289mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20331.292mil|Location2.X=20340.416mil|Location1.Y=6627.165mil|Location2.Y=6636.289mil|Absolute=True">Clearance Constraint: (0.15mm &lt; 0.2mm) Between Track (87.421mm,17.291mm)(90.926mm,13.786mm) on Bottom Layer And Track (91.021mm,14.186mm)(95.148mm,14.186mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDNMFJKEIXPOFXVQPDA4DXLUYMLQBE1XKRRR2VIOZPDWOOZE5Y42B"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Short-Circuit Constraint (Allowed=No) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20420.77mil|Location2.X=20464.25mil|Location1.Y=6267.334mil|Location2.Y=6310.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20420.77mil|Location2.X=20464.25mil|Location1.Y=6267.334mil|Location2.Y=6310.814mil|Absolute=True">Short-Circuit Constraint: Between Area Fill (90.907mm,2.459mm) (96.307mm,3.358mm) on Bottom Layer And Pad RF1-2(93.607mm,5.359mm) on Bottom Layer Location : [X = 519.24mm][Y = 159.742mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20423.43mil|Location2.X=20461.623mil|Location1.Y=6279.76mil|Location2.Y=6317.953mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20423.43mil|Location2.X=20461.623mil|Location1.Y=6279.76mil|Location2.Y=6317.953mil|Absolute=True">Short-Circuit Constraint: Between Area Fill (90.907mm,2.459mm) (96.307mm,3.358mm) on Bottom Layer And Region (0 hole(s)) Bottom Layer Location : [X = 519.24mm][Y = 159.991mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20427.032mil|Location2.X=20458.021mil|Location1.Y=6273.537mil|Location2.Y=6304.526mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20427.032mil|Location2.X=20458.021mil|Location1.Y=6273.537mil|Location2.Y=6304.526mil|Absolute=True">Short-Circuit Constraint: Between Area Fill (90.907mm,2.459mm) (96.307mm,3.358mm) on Bottom Layer And Track (93.607mm,5.359mm)(93.607mm,6.033mm) on Bottom Layer Location : [X = 519.24mm][Y = 159.741mm]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18612.31mil|Location2.X=18616.788mil|Location1.Y=6601.727mil|Location2.Y=6606.206mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18612.31mil|Location2.X=18616.788mil|Location1.Y=6601.727mil|Location2.Y=6606.206mil|Absolute=True">Short-Circuit Constraint: Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K3-2(45.887mm,11.973mm) on Bottom Layer Location : [X = 472.81mm][Y = 167.741mm]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDMB2BJX2XBS0KHCCETQXGDOVBYIS5VKOM3HDCMCDGR21QCECHMEIL"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20425.203mil|Location2.X=20711.818mil|Location1.Y=6190.095mil|Location2.Y=6196.181mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20425.203mil|Location2.X=20711.818mil|Location1.Y=6190.095mil|Location2.Y=6196.181mil|Absolute=True">Un-Routed Net Constraint: Net NetC11_2 Between Track (95.707mm,5.385mm)(95.707mm,7.301mm) on Bottom Layer And Track (93.407mm,0.459mm)(97.907mm,0.459mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDFJN3V4LFX1KIBVWVPENRIKNCZFYOMRVQBIN4GHLSAQARDJQSJMXK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Board Clearance Constraint (Gap=0mm) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17527.172mil|Location2.X=17536.296mil|Location1.Y=6574.225mil|Location2.Y=6584.067mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17527.172mil|Location2.X=17536.296mil|Location1.Y=6574.225mil|Location2.Y=6584.067mil|Absolute=True">Board Outline Clearance(Cutout Edge): (0.056mm &lt; 0.2mm) Between Arc (17.838mm,13.57mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18369.66mil|Location2.X=18378.784mil|Location1.Y=6573.864mil|Location2.Y=6583.69mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18369.66mil|Location2.X=18378.784mil|Location1.Y=6573.864mil|Location2.Y=6583.69mil|Absolute=True">Board Outline Clearance(Cutout Edge): (0.063mm &lt; 0.2mm) Between Arc (39.238mm,13.57mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19212.18mil|Location2.X=19221.304mil|Location1.Y=6573.864mil|Location2.Y=6583.691mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19212.18mil|Location2.X=19221.304mil|Location1.Y=6573.864mil|Location2.Y=6583.691mil|Absolute=True">Board Outline Clearance(Cutout Edge): (0.063mm &lt; 0.2mm) Between Arc (60.638mm,13.57mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20054.699mil|Location2.X=20063.823mil|Location1.Y=6573.864mil|Location2.Y=6583.691mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20054.699mil|Location2.X=20063.823mil|Location1.Y=6573.864mil|Location2.Y=6583.691mil|Absolute=True">Board Outline Clearance(Cutout Edge): (0.063mm &lt; 0.2mm) Between Arc (82.038mm,13.57mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17432.702mil|Location2.X=17438.952mil|Location1.Y=6843.047mil|Location2.Y=6849.296mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17432.702mil|Location2.X=17438.952mil|Location1.Y=6843.047mil|Location2.Y=6849.296mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K1-(17.237mm,19.509mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19960.262mil|Location2.X=19966.511mil|Location1.Y=6843.047mil|Location2.Y=6849.296mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19960.262mil|Location2.X=19966.511mil|Location1.Y=6843.047mil|Location2.Y=6849.296mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K2-(81.437mm,19.509mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18275.222mil|Location2.X=18281.471mil|Location1.Y=6843.047mil|Location2.Y=6849.296mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18275.222mil|Location2.X=18281.471mil|Location1.Y=6843.047mil|Location2.Y=6849.296mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K3-(38.637mm,19.509mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18611.425mil|Location2.X=18617.674mil|Location1.Y=6600.842mil|Location2.Y=6607.091mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18611.425mil|Location2.X=18617.674mil|Location1.Y=6600.842mil|Location2.Y=6607.091mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K3-2(45.887mm,11.973mm) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19117.742mil|Location2.X=19123.991mil|Location1.Y=6843.047mil|Location2.Y=6849.296mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19117.742mil|Location2.X=19123.991mil|Location1.Y=6843.047mil|Location2.Y=6849.296mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K5-(60.037mm,19.509mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20011.187mil|Location2.X=20020.311mil|Location1.Y=6777.4mil|Location2.Y=6786.524mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20011.187mil|Location2.X=20020.311mil|Location1.Y=6777.4mil|Location2.Y=6786.524mil|Absolute=True">Board Outline Clearance(Cutout Edge): (0.162mm &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Text "LED3" (82.667mm,16.897mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20870.942mil|Location2.X=20880.066mil|Location1.Y=6584.187mil|Location2.Y=6593.311mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20870.942mil|Location2.X=20880.066mil|Location1.Y=6584.187mil|Location2.Y=6593.311mil|Absolute=True">Board Outline Clearance(Cutout Edge): (0.13mm &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (103.514mm,13.077mm)(104.512mm,13.077mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20840.208mil|Location2.X=20849.332mil|Location1.Y=6729.197mil|Location2.Y=6738.321mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20840.208mil|Location2.X=20849.332mil|Location1.Y=6729.197mil|Location2.Y=6738.321mil|Absolute=True">Board Outline Clearance(Cutout Edge): (0.195mm &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (103.651mm,15.817mm)(103.651mm,16.814mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20870.942mil|Location2.X=20880.066mil|Location1.Y=6584.187mil|Location2.Y=6593.311mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20870.942mil|Location2.X=20880.066mil|Location1.Y=6584.187mil|Location2.Y=6593.311mil|Absolute=True">Board Outline Clearance(Cutout Edge): (0.13mm &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (104.512mm,13.077mm)(104.512mm,13.795mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17332.899mil|Location2.X=17339.148mil|Location1.Y=6387.477mil|Location2.Y=6393.727mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17332.899mil|Location2.X=17339.148mil|Location1.Y=6387.477mil|Location2.Y=6393.727mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (12.431mm,7.805mm)(21.331mm,7.805mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17413.4mil|Location2.X=17419.65mil|Location1.Y=6842.785mil|Location2.Y=6849.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17413.4mil|Location2.X=17419.65mil|Location1.Y=6842.785mil|Location2.Y=6849.034mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (16.261mm,19.502mm)(17.232mm,19.502mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17432.513mil|Location2.X=17438.762mil|Location1.Y=6863.937mil|Location2.Y=6870.186mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17432.513mil|Location2.X=17438.762mil|Location1.Y=6863.937mil|Location2.Y=6870.186mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (17.232mm,19.502mm)(17.232mm,20.577mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17632.666mil|Location2.X=17638.916mil|Location1.Y=6615.785mil|Location2.Y=6622.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17632.666mil|Location2.X=17638.916mil|Location1.Y=6615.785mil|Location2.Y=6622.034mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (20.14mm,13.645mm)(23.331mm,13.645mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17582.649mil|Location2.X=17588.899mil|Location1.Y=6606.244mil|Location2.Y=6612.493mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17582.649mil|Location2.X=17588.899mil|Location1.Y=6606.244mil|Location2.Y=6612.493mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (20.14mm,13.645mm)(23.331mm,13.645mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18175.419mil|Location2.X=18181.668mil|Location1.Y=6387.477mil|Location2.Y=6393.727mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18175.419mil|Location2.X=18181.668mil|Location1.Y=6387.477mil|Location2.Y=6393.727mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (33.831mm,7.805mm)(42.731mm,7.805mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18203.24mil|Location2.X=18209.489mil|Location1.Y=6646.983mil|Location2.Y=6653.233mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18203.24mil|Location2.X=18209.489mil|Location1.Y=6646.983mil|Location2.Y=6653.233mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (36.809mm,2.543mm)(36.809mm,26.543mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18203.24mil|Location2.X=18209.489mil|Location1.Y=6446.338mil|Location2.Y=6452.588mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18203.24mil|Location2.X=18209.489mil|Location1.Y=6446.338mil|Location2.Y=6452.588mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (36.809mm,2.543mm)(36.809mm,26.543mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18204.863mil|Location2.X=18211.112mil|Location1.Y=6843.046mil|Location2.Y=6849.296mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18204.863mil|Location2.X=18211.112mil|Location1.Y=6843.046mil|Location2.Y=6849.296mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (36.809mm,2.543mm)(36.809mm,26.543mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18255.92mil|Location2.X=18262.169mil|Location1.Y=6842.785mil|Location2.Y=6849.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18255.92mil|Location2.X=18262.169mil|Location1.Y=6842.785mil|Location2.Y=6849.034mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (37.661mm,19.502mm)(38.632mm,19.502mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18275.033mil|Location2.X=18281.282mil|Location1.Y=6863.937mil|Location2.Y=6870.186mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18275.033mil|Location2.X=18281.282mil|Location1.Y=6863.937mil|Location2.Y=6870.186mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (38.632mm,19.502mm)(38.632mm,20.577mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18475.186mil|Location2.X=18481.435mil|Location1.Y=6615.785mil|Location2.Y=6622.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18475.186mil|Location2.X=18481.435mil|Location1.Y=6615.785mil|Location2.Y=6622.034mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (41.54mm,13.645mm)(44.731mm,13.645mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18425.419mil|Location2.X=18431.668mil|Location1.Y=6606.086mil|Location2.Y=6612.335mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18425.419mil|Location2.X=18431.668mil|Location1.Y=6606.086mil|Location2.Y=6612.335mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (41.54mm,13.645mm)(44.731mm,13.645mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19017.939mil|Location2.X=19024.188mil|Location1.Y=6387.477mil|Location2.Y=6393.727mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19017.939mil|Location2.X=19024.188mil|Location1.Y=6387.477mil|Location2.Y=6393.727mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (55.231mm,7.805mm)(64.131mm,7.805mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19098.44mil|Location2.X=19104.689mil|Location1.Y=6842.785mil|Location2.Y=6849.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19098.44mil|Location2.X=19104.689mil|Location1.Y=6842.785mil|Location2.Y=6849.034mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (59.061mm,19.502mm)(60.032mm,19.502mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19117.552mil|Location2.X=19123.802mil|Location1.Y=6863.937mil|Location2.Y=6870.186mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19117.552mil|Location2.X=19123.802mil|Location1.Y=6863.937mil|Location2.Y=6870.186mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (60.032mm,19.502mm)(60.032mm,20.577mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19267.939mil|Location2.X=19274.188mil|Location1.Y=6606.086mil|Location2.Y=6612.335mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19267.939mil|Location2.X=19274.188mil|Location1.Y=6606.086mil|Location2.Y=6612.335mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (62.94mm,13.645mm)(66.131mm,13.645mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19317.706mil|Location2.X=19323.955mil|Location1.Y=6615.785mil|Location2.Y=6622.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19317.706mil|Location2.X=19323.955mil|Location1.Y=6615.785mil|Location2.Y=6622.034mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (62.94mm,13.645mm)(66.131mm,13.645mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19860.458mil|Location2.X=19866.708mil|Location1.Y=6387.477mil|Location2.Y=6393.727mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19860.458mil|Location2.X=19866.708mil|Location1.Y=6387.477mil|Location2.Y=6393.727mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (76.631mm,7.805mm)(85.531mm,7.805mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19940.96mil|Location2.X=19947.209mil|Location1.Y=6842.785mil|Location2.Y=6849.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19940.96mil|Location2.X=19947.209mil|Location1.Y=6842.785mil|Location2.Y=6849.034mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (80.461mm,19.502mm)(81.432mm,19.502mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19960.072mil|Location2.X=19966.321mil|Location1.Y=6863.937mil|Location2.Y=6870.186mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19960.072mil|Location2.X=19966.321mil|Location1.Y=6863.937mil|Location2.Y=6870.186mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (81.432mm,19.502mm)(81.432mm,20.577mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20160.225mil|Location2.X=20166.475mil|Location1.Y=6615.785mil|Location2.Y=6622.034mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20160.225mil|Location2.X=20166.475mil|Location1.Y=6615.785mil|Location2.Y=6622.034mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (84.34mm,13.645mm)(87.531mm,13.645mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20110.458mil|Location2.X=20116.708mil|Location1.Y=6606.086mil|Location2.Y=6612.335mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20110.458mil|Location2.X=20116.708mil|Location1.Y=6606.086mil|Location2.Y=6612.335mil|Absolute=True">Board Outline Clearance(Cutout Edge): (Collision &lt; 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (84.34mm,13.645mm)(87.531mm,13.645mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20729.216mil|Location2.X=20738.34mil|Location1.Y=7225.818mil|Location2.Y=7234.942mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20729.216mil|Location2.X=20738.34mil|Location1.Y=7225.818mil|Location2.Y=7234.942mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.005mm &lt; 0.2mm) Between Board Edge And Pad K4-0(101.755mm,28.515mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20468.361mil|Location2.X=20477.485mil|Location1.Y=7225.818mil|Location2.Y=7234.942mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20468.361mil|Location2.X=20477.485mil|Location1.Y=7225.818mil|Location2.Y=7234.942mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.005mm &lt; 0.2mm) Between Board Edge And Pad K4-0(94.855mm,28.515mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17496.974mil|Location2.X=17506.097mil|Location1.Y=7254.34mil|Location2.Y=7263.464mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17496.974mil|Location2.X=17506.097mil|Location1.Y=7254.34mil|Location2.Y=7263.464mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.158mm &lt; 0.2mm) Between Board Edge And Pad SW1-0(19.506mm,29.514mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17796.185mil|Location2.X=17805.309mil|Location1.Y=7254.339mil|Location2.Y=7263.463mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17796.185mil|Location2.X=17805.309mil|Location1.Y=7254.339mil|Location2.Y=7263.463mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.158mm &lt; 0.2mm) Between Board Edge And Pad SW1-0(27.106mm,29.514mm) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18977.512mil|Location2.X=18983.761mil|Location1.Y=7264.211mil|Location2.Y=7270.461mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18977.512mil|Location2.X=18983.761mil|Location1.Y=7264.211mil|Location2.Y=7270.461mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Pad USB1-S(56.475mm,29.331mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19318.063mil|Location2.X=19324.312mil|Location1.Y=7264.215mil|Location2.Y=7270.465mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19318.063mil|Location2.X=19324.312mil|Location1.Y=7264.215mil|Location2.Y=7270.465mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Pad USB1-S(65.125mm,29.331mm) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18253.365mil|Location2.X=18259.614mil|Location1.Y=7222.129mil|Location2.Y=7228.378mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18253.365mil|Location2.X=18259.614mil|Location1.Y=7222.129mil|Location2.Y=7228.378mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Text "C2" (38.993mm,28.607mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18036.984mil|Location2.X=18043.233mil|Location1.Y=7212.129mil|Location2.Y=7218.378mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18036.984mil|Location2.X=18043.233mil|Location1.Y=7212.129mil|Location2.Y=7218.378mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Text "C3" (32.872mm,28.099mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17608.477mil|Location2.X=17614.727mil|Location1.Y=7285.673mil|Location2.Y=7291.922mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17608.477mil|Location2.X=17614.727mil|Location1.Y=7285.673mil|Location2.Y=7291.922mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (21.695mm,29.764mm)(21.706mm,31.364mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17671.638mil|Location2.X=17677.887mil|Location1.Y=7309.756mil|Location2.Y=7316.006mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17671.638mil|Location2.X=17677.887mil|Location1.Y=7309.756mil|Location2.Y=7316.006mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (21.706mm,31.364mm)(24.906mm,31.364mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17675.575mil|Location2.X=17681.824mil|Location1.Y=7278.783mil|Location2.Y=7285.032mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17675.575mil|Location2.X=17681.824mil|Location1.Y=7278.783mil|Location2.Y=7285.032mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (23.406mm,29.764mm)(23.406mm,31.014mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17679.512mil|Location2.X=17685.761mil|Location1.Y=7299.914mil|Location2.Y=7306.164mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17679.512mil|Location2.X=17685.761mil|Location1.Y=7299.914mil|Location2.Y=7306.164mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (23.406mm,31.014mm)(23.606mm,31.214mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17701.165mil|Location2.X=17707.415mil|Location1.Y=7303.852mil|Location2.Y=7310.101mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17701.165mil|Location2.X=17707.415mil|Location1.Y=7303.852mil|Location2.Y=7310.101mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (23.606mm,31.214mm)(24.506mm,31.214mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17722.819mil|Location2.X=17729.068mil|Location1.Y=7299.914mil|Location2.Y=7306.164mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17722.819mil|Location2.X=17729.068mil|Location1.Y=7299.914mil|Location2.Y=7306.164mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (24.506mm,31.214mm)(24.706mm,31.014mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17726.756mil|Location2.X=17733.005mil|Location1.Y=7278.783mil|Location2.Y=7285.032mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17726.756mil|Location2.X=17733.005mil|Location1.Y=7278.783mil|Location2.Y=7285.032mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (24.706mm,31.014mm)(24.706mm,29.764mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17734.461mil|Location2.X=17740.711mil|Location1.Y=7285.673mil|Location2.Y=7291.922mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=17734.461mil|Location2.X=17740.711mil|Location1.Y=7285.673mil|Location2.Y=7291.922mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (24.895mm,29.764mm)(24.906mm,31.364mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18970.426mil|Location2.X=18976.675mil|Location1.Y=7295.209mil|Location2.Y=7301.459mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=18970.426mil|Location2.X=18976.675mil|Location1.Y=7295.209mil|Location2.Y=7301.459mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (56.295mm,31.693mm)(56.295mm,30.295mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19147.591mil|Location2.X=19153.841mil|Location1.Y=7322.734mil|Location2.Y=7328.983mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19147.591mil|Location2.X=19153.841mil|Location1.Y=7322.734mil|Location2.Y=7328.983mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (56.295mm,31.693mm)(65.295mm,31.693mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19324.757mil|Location2.X=19331.006mil|Location1.Y=7295.209mil|Location2.Y=7301.459mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19324.757mil|Location2.X=19331.006mil|Location1.Y=7295.209mil|Location2.Y=7301.459mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (65.295mm,30.295mm)(65.295mm,31.693mm) on Bottom Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19635.658mil|Location2.X=19644.782mil|Location1.Y=7256.594mil|Location2.Y=7265.718mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19635.658mil|Location2.X=19644.782mil|Location1.Y=7256.594mil|Location2.Y=7265.718mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.043mm &lt; 0.2mm) Between Board Edge And Track (73.229mm,27.978mm)(73.229mm,29.978mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19636.839mil|Location2.X=19645.963mil|Location1.Y=7256.594mil|Location2.Y=7265.718mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19636.839mil|Location2.X=19645.963mil|Location1.Y=7256.594mil|Location2.Y=7265.718mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.043mm &lt; 0.2mm) Between Board Edge And Track (73.259mm,29.978mm)(75.529mm,29.978mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19726.209mil|Location2.X=19735.333mil|Location1.Y=7256.586mil|Location2.Y=7265.71mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19726.209mil|Location2.X=19735.333mil|Location1.Y=7256.586mil|Location2.Y=7265.71mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.043mm &lt; 0.2mm) Between Board Edge And Track (75.529mm,27.978mm)(75.529mm,29.978mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19726.209mil|Location2.X=19735.333mil|Location1.Y=7256.586mil|Location2.Y=7265.71mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=19726.209mil|Location2.X=19735.333mil|Location1.Y=7256.586mil|Location2.Y=7265.71mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.043mm &lt; 0.2mm) Between Board Edge And Track (75.529mm,29.978mm)(82.895mm,29.978mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20016.209mil|Location2.X=20025.333mil|Location1.Y=7256.59mil|Location2.Y=7265.714mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20016.209mil|Location2.X=20025.333mil|Location1.Y=7256.59mil|Location2.Y=7265.714mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.043mm &lt; 0.2mm) Between Board Edge And Track (82.895mm,27.978mm)(82.895mm,29.978mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20547.92mil|Location2.X=20557.044mil|Location1.Y=7223.417mil|Location2.Y=7232.541mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20547.92mil|Location2.X=20557.044mil|Location1.Y=7223.417mil|Location2.Y=7232.541mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.127mm &lt; 0.2mm) Between Board Edge And Track (96.4mm,29.093mm)(97.442mm,29.093mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20623.358mil|Location2.X=20629.607mil|Location1.Y=7257.379mil|Location2.Y=7263.629mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20623.358mil|Location2.X=20629.607mil|Location1.Y=7257.379mil|Location2.Y=7263.629mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (96.78mm,30.033mm)(99.78mm,30.033mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20590.365mil|Location2.X=20596.615mil|Location1.Y=7243.435mil|Location2.Y=7249.684mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20590.365mil|Location2.X=20596.615mil|Location1.Y=7243.435mil|Location2.Y=7249.684mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (97.442mm,29.093mm)(97.442mm,30.033mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20654.92mil|Location2.X=20664.044mil|Location1.Y=7223.917mil|Location2.Y=7233.041mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20654.92mil|Location2.X=20664.044mil|Location1.Y=7223.917mil|Location2.Y=7233.041mil|Absolute=True">Board Outline Clearance(Outline Edge): (0.102mm &lt; 0.2mm) Between Board Edge And Track (99.118mm,29.119mm)(100.286mm,29.119mm) on Top Overlay </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=E:\5.%E5%B7%A5%E4%BD%9C%E6%96%87%E4%BB%B62026%E5%B9%B4\1%E3%80%81FR2012\%E5%A3%B0%E4%BA%91 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20656.358mil|Location2.X=20662.607mil|Location1.Y=7243.435mil|Location2.Y=7249.684mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=E:\5.工作文件2026年\1、FR2012\声云 X816\KB-X816_2.4_2BT-2012-B3\KB-X816_2.4_2BT-2012-B3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=20656.358mil|Location2.X=20662.607mil|Location1.Y=7243.435mil|Location2.Y=7249.684mil|Absolute=True">Board Outline Clearance(Outline Edge): (Collision &lt; 0.2mm) Between Board Edge And Track (99.118mm,29.119mm)(99.118mm,30.033mm) on Top Overlay </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

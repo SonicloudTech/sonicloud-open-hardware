@@ -1,0 +1,284 @@
+*** Using Compiler 'V5.06 update 6 (build 750)', folder: 'D:\Keil_v5\ARM\ARMCC\Bin'
+Build target 'ble_simple_peripheral'
+compiling user_bond.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_bond.c(99): warning:  #188-D: enumerated type mixed with another type
+  			device_param.curr_report_rate = 8;
+..\code\user_bond.c(102): warning:  #188-D: enumerated type mixed with another type
+  				device_param.curr_report_rate=4;
+..\code\user_bond.c(104): warning:  #188-D: enumerated type mixed with another type
+  				device_param.curr_report_rate = 8;
+..\code\user_bond.c: 6 warnings, 0 errors
+compiling user_adc.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_adc.c: 3 warnings, 0 errors
+compiling user_bat.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_bat.c: 3 warnings, 0 errors
+compiling user_button_keyscan.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_button_keyscan.c: 3 warnings, 0 errors
+compiling user_inflash.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_inflash.c(56): warning:  #177-D: function "check_data_valid"  was declared but never referenced
+  static bool check_data_valid(uint8_t * p_data, uint8_t len)
+..\code\user_inflash.c: 4 warnings, 0 errors
+compiling user_gpio.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_gpio.c: 3 warnings, 0 errors
+compiling user_button_gpio.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_button_gpio.c(127): warning:  #188-D: enumerated type mixed with another type
+  		device_pairing_start(device_param.mode);
+..\code\user_button_gpio.c(171): warning:  #177-D: variable "hold_flag"  was declared but never referenced
+  		static uint8_t hold_flag=0;
+..\code\user_button_gpio.c: 5 warnings, 0 errors
+compiling ble_simple_peripheral.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\ble_simple_peripheral.c: 3 warnings, 0 errors
+compiling proj_main.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\proj_main.c: 3 warnings, 0 errors
+compiling user_app.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_app.c(247): warning:  #223-D: function "fast_mode_start_timer" declared implicitly
+  			fast_mode_start_timer();
+..\code\user_app.c(323): warning:  #1-D: last line of file ends without a newline
+  }
+..\code\user_app.c(11): warning:  #177-D: variable "cur_num"  was declared but never referenced
+  static uint8_t cur_num=0;
+..\code\user_app.c(195): warning:  #177-D: function "app_keboard_led"  was declared but never referenced
+  static void app_keboard_led(uint8_t data)
+..\code\user_app.c: 7 warnings, 0 errors
+compiling user_func.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_func.c(361): warning:  #177-D: variable "mouse_buff"  was declared but never referenced
+      static uint8_t mouse_buff[20];
+..\code\user_func.c(362): warning:  #177-D: variable "buff_index"  was declared but never referenced
+  	static uint8_t buff_index = 0;
+..\code\user_func.c(363): warning:  #177-D: variable "delta_x"  was declared but never referenced
+      int16_t delta_x = 0, delta_y = 0;
+..\code\user_func.c(363): warning:  #177-D: variable "delta_y"  was declared but never referenced
+      int16_t delta_x = 0, delta_y = 0;
+..\code\user_func.c(391): warning:  #177-D: variable "mouse_buff"  was declared but never referenced
+      static uint8_t mouse_buff[20];
+..\code\user_func.c(392): warning:  #177-D: variable "buff_index"  was declared but never referenced
+  	static uint8_t buff_index = 0;
+..\code\user_func.c(393): warning:  #177-D: variable "delta_x"  was declared but never referenced
+      int16_t delta_x = 0, delta_y = 0;
+..\code\user_func.c(393): warning:  #177-D: variable "delta_y"  was declared but never referenced
+      int16_t delta_x = 0, delta_y = 0;
+..\code\user_func.c(101): warning:  #550-D: variable "data"  was set but never used
+  static uint8_t data[32] = {0}; //可以返回一个指向静态局部数组的指针，因为静态存储期是从对象定义到程序结束的
+..\code\user_func.c: 12 warnings, 0 errors
+compiling user_led.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_led.c(42): warning:  #177-D: variable "m_logo_led_timer"  was declared but never referenced
+  static os_timer_t m_logo_led_timer;
+..\code\user_led.c: 4 warnings, 0 errors
+compiling user_pdm.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_pdm.c(124): warning:  #223-D: function "usb_ssp_endpoint3_report_send" declared implicitly
+  			usb_ssp_endpoint3_report_send(&mic_sbc_data[0]);
+..\code\user_pdm.c: 4 warnings, 0 errors
+compiling user_sleep.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_sleep.c: 3 warnings, 0 errors
+compiling user_sensor.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_sensor.c(130): warning:  #177-D: function "expand_s12"  was declared but never referenced
+  static int16_t expand_s12(int16_t x)
+..\code\user_sensor.c: 4 warnings, 0 errors
+compiling user_task.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_task.c(103): warning:  #188-D: enumerated type mixed with another type
+  						device_param.curr_report_rate=2;
+..\code\user_task.c(114): warning:  #188-D: enumerated type mixed with another type
+              device_mode_select(device_param.mode);
+..\code\user_task.c(120): warning:  #188-D: enumerated type mixed with another type
+  							device_param.curr_report_rate=4;
+..\code\user_task.c(122): warning:  #188-D: enumerated type mixed with another type
+  							device_param.curr_report_rate = 8;
+..\code\user_task.c: 7 warnings, 0 errors
+compiling user_usb.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_usb.c: 3 warnings, 0 errors
+compiling user_timer.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_timer.c: 3 warnings, 0 errors
+compiling user_wdt.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_wdt.c: 3 warnings, 0 errors
+compiling user_usb_hid.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_usb_hid.c(592): warning:  #177-D: variable "is_full"  was declared but never referenced
+      bool is_full = false;
+..\code\user_usb_hid.c(51): warning:  #177-D: variable "endpoint1_report_id_map"  was declared but never referenced
+  static const uint8_t endpoint1_report_id_map[ENDPOINT1_REPORT_ID_NUM]  = {1, 2, 3, 4}; // report id
+..\code\user_usb_hid.c(52): warning:  #177-D: variable "endpoint1_report_len_map"  was declared but never referenced
+  static const uint8_t endpoint1_report_len_map[ENDPOINT1_REPORT_ID_NUM] = {8, 8, 2, 1}; // report len
+..\code\user_usb_hid.c(73): warning:  #177-D: variable "endpoint3_report_id_map"  was declared but never referenced
+  static const uint8_t endpoint3_report_id_map[ENDPOINT3_REPORT_ID_NUM]  = {10}; // report id
+..\code\user_usb_hid.c(74): warning:  #177-D: variable "endpoint3_report_len_map"  was declared but never referenced
+  static const uint8_t endpoint3_report_len_map[ENDPOINT3_REPORT_ID_NUM] = {62}; // report len
+..\code\user_usb_hid.c: 8 warnings, 0 errors
+compiling user_wheel.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_wheel.c: 3 warnings, 0 errors
+compiling user_side_wheel.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_side_wheel.c: 3 warnings, 0 errors
+compiling batt_service.c...
+compiling user_customize_button.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_customize_button.c(127): warning:  #188-D: enumerated type mixed with another type
+  		device_param.curr_report_rate=8;
+..\code\user_customize_button.c(129): warning:  #188-D: enumerated type mixed with another type
+  		device_param.curr_report_rate=user_data.rate_g24;
+..\code\user_customize_button.c(131): warning:  #188-D: enumerated type mixed with another type
+  		device_param.curr_report_rate=user_data.rate_usb;
+..\code\user_customize_button.c(345): warning:  #1-D: last line of file ends without a newline
+  }
+..\code\user_customize_button.c(294): warning:  #177-D: variable "buf"  was declared but never referenced
+  	uint8_t buf[16];
+..\code\user_customize_button.c: 8 warnings, 0 errors
+compiling user_argb.c...
+..\code\proj_main.h(141): warning:  #65-D: expected a ";"
+  } device_param_t;
+..\code\user_argb.h(71): warning:  #1295-D: Deprecated declaration led_test - give arg types
+  void led_test(); ///RGB????
+..\code\user_argb.h(84): warning:  #1-D: last line of file ends without a newline
+  #endif
+..\code\user_argb.c(707): warning:  #177-D: variable "green"  was declared but never referenced
+  	rgb888_t green = {0, 255, 0};
+..\code\user_argb.c(708): warning:  #177-D: variable "blue"  was declared but never referenced
+  	rgb888_t blue = {0, 0, 255};
+..\code\user_argb.c(710): warning:  #177-D: variable "brightness"  was declared but never referenced
+  	uint8_t brightness =100;
+..\code\user_argb.c(236): warning:  #177-D: function "set_all_led_speed"  was declared but never referenced
+  static void set_all_led_speed(uint8_t idx, uint8_t speed)
+..\code\user_argb.c: 7 warnings, 0 errors
+linking...
+..\..\..\..\components\toolchain\armcc\fr800x.sct(21): warning: L6314W: No section matches pattern *(gui_menu).
+..\..\..\..\components\toolchain\armcc\fr800x.sct(37): warning: L6314W: No section matches pattern *(STACK).
+Program Size: Code=125848 RO-data=9300 RW-data=5608 ZI-data=9628  
+Finished: 0 information, 2 warning and 0 error messages.
+After Build - User command #1: fromelf.exe  --text  -c -o Output/fr800x_mouse.txt  "D:\code\FR2012A_X816\FR2012A_X816\examples\none_evm\ble_simple_mouse\keil\Objects\fr800x_mouse.axf"
+After Build - User command #2: fromelf.exe  --bin -o Output/fr800x_mouse.bin  "D:\code\FR2012A_X816\FR2012A_X816\examples\none_evm\ble_simple_mouse\keil\Objects\fr800x_mouse.axf"
+".\Objects\fr800x_mouse.axf" - 0 Error(s), 114 Warning(s).
+Build Time Elapsed:  00:00:02

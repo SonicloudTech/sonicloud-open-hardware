@@ -1,0 +1,6 @@
+DRC Rules Export File for PCB: Z:\生产资料\拼板文件\MouseTX_Sheng Yun_M2-USB-2.4-BL_TLSRXXX_B1\1.Project\B.M2-USB-2.4-BL_Main board\M2-USB-2.4-BL_Main board.PcbDoc
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion_1|Scope=Board|Minimum=4.00
+RuleKind=SolderMaskExpansion|RuleName=SolderMaskExpansion|Scope=Board|Minimum=4.00
+RuleKind=Width|RuleName=Width|Scope=Board|Minimum=3.94
+RuleKind=Clearance|RuleName=Clearance|Scope=Board|Minimum=5.91
+RuleKind=ShortCircuit|RuleName=ShortCircuit|Scope=Board|Allowed=0

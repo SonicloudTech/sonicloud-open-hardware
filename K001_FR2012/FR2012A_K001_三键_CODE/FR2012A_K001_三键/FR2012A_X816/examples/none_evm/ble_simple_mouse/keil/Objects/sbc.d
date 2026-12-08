@@ -1,0 +1,12 @@
+.\objects\sbc.o: ..\..\..\..\components\modules\audio_code_sbc\sbc.c
+.\objects\sbc.o: ..\code\app_config.h
+.\objects\sbc.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+.\objects\sbc.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+.\objects\sbc.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+.\objects\sbc.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\sbc.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\limits.h
+.\objects\sbc.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\sbc.o: ..\..\..\..\components\modules\audio_code_sbc\sbc_math.h
+.\objects\sbc.o: ..\..\..\..\components\modules\audio_code_sbc\sbc_tables.h
+.\objects\sbc.o: ..\..\..\..\components\modules\audio_code_sbc\sbc.h
+.\objects\sbc.o: ..\..\..\..\components\modules\audio_code_sbc\sbc_primitives.h

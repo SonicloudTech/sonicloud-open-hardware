@@ -1,0 +1,91 @@
+Protel Design System Design Rule Check
+PCB File : E:\项目\09十月\K001_3K_3M_ARGB V1.0三键键盘\K001_3K_3M_ARGB V1.0三键键盘\K001_3K_3M_ARGB V1.0三键键盘.PcbDoc
+Date     : 2026/10/22
+Time     : 16:34:55
+
+Processing Rule : Clearance Constraint (Gap=0.2mm) (All),(All)
+   Violation between Clearance Constraint: (Collision < 0.2mm) Between Area Fill (69.926mm,58.087mm) (75.326mm,58.986mm) on Bottom Layer And Area Fill (72.187mm,61.011mm) (73.076mm,61.9mm) on Bottom Layer 
+   Violation between Clearance Constraint: (Collision < 0.2mm) Between Area Fill (69.926mm,58.087mm) (75.326mm,58.986mm) on Bottom Layer And Pad RF1-2(72.627mm,60.987mm) on Bottom Layer 
+Rule Violations :2
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+   Violation between Short-Circuit Constraint: Between Area Fill (69.926mm,58.087mm) (75.326mm,58.986mm) on Bottom Layer And Area Fill (72.187mm,61.011mm) (73.076mm,61.9mm) on Bottom Layer Location : [X = 498.264mm][Y = 215.507mm]
+   Violation between Short-Circuit Constraint: Between Area Fill (69.926mm,58.087mm) (75.326mm,58.986mm) on Bottom Layer And Pad RF1-2(72.627mm,60.987mm) on Bottom Layer Location : [X = 498.259mm][Y = 215.371mm]
+Rule Violations :2
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+   Violation between Un-Routed Net Constraint: Net GND Between Pad RF1-2(72.627mm,60.987mm) on Bottom Layer And Via (72.923mm,62.179mm) from Top Layer to Bottom Layer 
+   Violation between Un-Routed Net Constraint: Net NetC11_2 Between Track (74.708mm,61.006mm)(74.708mm,62.059mm) on Bottom Layer And Track (72.427mm,56.087mm)(76.927mm,56.087mm) on Bottom Layer 
+Rule Violations :2
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=0.15mm) (Max=0.5mm) (Preferred=0.2mm) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Direct Connect )(Expansion=0.508mm) (Conductor Width=0.254mm) (Air Gap=0.254mm) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=0.025mm) (Max=2.54mm) (All)
+   Violation between Hole Size Constraint: (3mm > 2.54mm) Pad SW2-6(96.026mm,75.352mm) on Multi-Layer Actual Slot Hole Width = 3mm
+   Violation between Hole Size Constraint: (3mm > 2.54mm) Pad SW2-7(85.026mm,75.352mm) on Multi-Layer Actual Slot Hole Width = 3mm
+Rule Violations :2
+
+Processing Rule : Hole To Hole Clearance (Gap=0.254mm) (Disabled)(All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=0.254mm) (Disabled)(All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=0.254mm) (Disabled)(IsPad),(All)
+Rule Violations :0
+
+Processing Rule : Silk to Silk (Clearance=0.254mm) (Disabled)(All),(All)
+Rule Violations :0
+
+Processing Rule : Net Antennae (Tolerance=0mm) (All)
+Rule Violations :0
+
+Processing Rule : Board Clearance Constraint (Gap=0mm) (All)
+   Violation between Board Outline Clearance(Cutout Edge): (0.09mm < 0.2mm) Between Arc (21.141mm,74.428mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer 
+   Violation between Board Outline Clearance(Cutout Edge): (0.174mm < 0.2mm) Between Arc (23.444mm,74.003mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Arc (41.136mm,74.436mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer 
+   Violation between Board Outline Clearance(Cutout Edge): (0.014mm < 0.2mm) Between Arc (43.439mm,74.012mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Arc (61.137mm,74.435mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer 
+   Violation between Board Outline Clearance(Cutout Edge): (0.013mm < 0.2mm) Between Arc (63.439mm,74.01mm) on Bottom Overlay And Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K2-(60.536mm,80.374mm) on Top Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K3-(20.541mm,80.367mm) on Top Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Pad K5-(40.536mm,80.376mm) on Top Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (15.735mm,68.663mm)(24.635mm,68.663mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (19.547mm,80.384mm)(20.518mm,80.384mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (20.518mm,80.384mm)(20.518mm,81.459mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (23.444mm,74.503mm)(26.635mm,74.503mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (23.444mm,74.503mm)(26.635mm,74.503mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (35.73mm,68.672mm)(44.63mm,68.672mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (39.664mm,80.41mm)(40.635mm,80.41mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (40.635mm,80.41mm)(40.635mm,81.484mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (43.439mm,74.512mm)(46.63mm,74.512mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (43.439mm,74.512mm)(46.63mm,74.512mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (0.197mm < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (46.63mm,71.387mm)(46.63mm,74.512mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (55.73mm,68.67mm)(64.63mm,68.67mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (59.578mm,80.359mm)(60.549mm,80.359mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (60.549mm,80.359mm)(60.549mm,81.433mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (63.439mm,74.51mm)(66.63mm,74.51mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (Collision < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (63.439mm,74.51mm)(66.63mm,74.51mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Cutout Edge): (0.198mm < 0.2mm) Between Board Cutout (Multi-Layer)Region (0 hole(s)) Multi-Layer And Track (66.63mm,71.385mm)(66.63mm,74.51mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Outline Edge): (Collision < 0.2mm) Between Board Edge And Track (51.13mm,92.957mm)(51.13mm,95.957mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Outline Edge): (Collision < 0.2mm) Between Board Edge And Track (51.13mm,95.979mm)(53.129mm,95.979mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Outline Edge): (Collision < 0.2mm) Between Board Edge And Track (53.129mm,92.954mm)(53.129mm,95.954mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Outline Edge): (Collision < 0.2mm) Between Board Edge And Track (72.566mm,95.301mm)(72.566mm,93.903mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Outline Edge): (Collision < 0.2mm) Between Board Edge And Track (72.566mm,95.301mm)(81.566mm,95.301mm) on Bottom Overlay 
+   Violation between Board Outline Clearance(Outline Edge): (Collision < 0.2mm) Between Board Edge And Track (81.566mm,93.903mm)(81.566mm,95.301mm) on Bottom Overlay 
+Rule Violations :32
+
+Processing Rule : Height Constraint (Min=0mm) (Max=25.4mm) (Prefered=12.7mm) (All)
+Rule Violations :0
+
+
+Violations Detected : 40
+Waived Violations : 0
+Time Elapsed        : 00:00:01
