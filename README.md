@@ -1,5 +1,7 @@
 # 开源产品资料总览
 
+简体中文 | [English](README.en.md)
+
 本仓库包含三款已量产验证的无线输入设备（设计资料 + 生产资料），均面向 **AI 语音输入生态**（声云上位机 / imouse.tech）：两台 AI 语音鼠标、一台三模可编程迷你键盘。每款产品目录内各有独立的 `README.md`，含**程序说明 + PCB 硬件说明**，请进入对应目录阅读。
 
 ## 产品一览
@@ -46,3 +48,5 @@
 相关第三方 SDK 提供方已知晓其 SDK 在本开源项目中的使用。第三方 SDK 及其组件适用各自的许可条款。
 
 购买配套 2.4G USB 接收器，请联系 [xu_heng_yu@sinicloud.com](mailto:xu_heng_yu@sinicloud.com)。
+
+<img src="DOC/img/微信.png" alt="声云微信联系二维码" width="200" style="max-width: 100%; height: auto;">
