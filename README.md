@@ -39,9 +39,10 @@
   - M2 / X5 → Telink IDE（Eclipse CDT + tc32-elf-gcc），bin 需过 `tl_check_fw2.exe` 加 CRC 头。
 - **硬件开发**：Altium Designer 打开各 `*.PrjPcb`；Gerber 可直接发板厂打样。
 
-## 开源发布前建议
+## 许可与配套接收器
 
-1. **License 未定**：请在正式发布前添加 LICENSE 文件（硬件常用 CERN-OHL-S / TAPR；固件常用 MIT / Apache-2.0，Telink SDK 部分遵循原厂许可）。
-2. **生产资料清理**：各"客供文件 / 2.客供源文件"目录含客户定制板框（DWG/DXF），如涉及客户产权请确认可公开；`History/`、`*.bak`、`.rar` 可视需要删除以减小体积。
-3. **bin 文件**：`TL_M2_*.bin` / `TL_X5_*.bin` 为量产固件镜像（如不想公开可移除，开发者可自行编译）；`SN_*.bin`（K001）为 8 字节 SN 烧写数据，非固件。
-4. M2 需求表 / BOM 已脱敏（客户与供应商信息、渠道链接已删除；BOM 物料描述中的空格占位为脱敏残留，属正常现象）。
+声云自有的原创固件采用 MIT，原创硬件设计采用 CERN-OHL-P-2.0。适用范围和许可证正文见 [LICENSE](LICENSE)。
+
+相关第三方 SDK 提供方已知晓其 SDK 在本开源项目中的使用。第三方 SDK 及其组件适用各自的许可条款。
+
+购买配套 2.4G USB 接收器，请联系 [xu_heng_yu@sinicloud.com](mailto:xu_heng_yu@sinicloud.com)。

@@ -1,0 +1,12 @@
+Copyright (c) 2026 安徽声云智能科技有限公司（SoniCloud）
+
+本仓库中由声云拥有权利的原创固件采用 MIT License。
+许可证正文见 LICENSES/MIT.txt。
+
+本仓库中由声云拥有权利的原创硬件设计及其配套设计资料采用
+CERN Open Hardware Licence Version 2 - Permissive（CERN-OHL-P-2.0）。
+许可证正文见 LICENSES/CERN-OHL-P-2.0.txt。
+硬件设计源文件发布地址为 https://github.com/SonicloudTech/sonicloud-open-hardware。
+
+第三方 SDK、库及其他第三方材料适用各自的许可条款。具体文件或组件另有
+许可声明的，以其随附声明为准。含第三方组件的固件镜像也须遵循相应组件的条款。
